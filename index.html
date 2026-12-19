@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fan-Kollektion bestellen · SpVgg Schiltach 1926 e. V.</title>
+<meta name="description" content="Merch der SpVgg Schiltach 1926 e. V. bestellen: Artikel, Farbe und Größe wählen, Bestellnummer erhalten.">
+<link rel="icon" href="img/wappen.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
+<style>
+:root{--red:#d10a11;--ink:#1d1d1b;--mut:#6b6664;--line:#e4dfdd;--soft:#f2f1ef;--bg:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,Arial,sans-serif;overflow-x:clip;padding-bottom:90px}
+header{background:var(--red);color:#fff;padding:18px max(4vw,16px) 22px;display:flex;gap:14px;align-items:center}
+header img{width:58px;height:58px;flex:none;background:#fff;border-radius:50%;padding:3px}
+header h1{margin:0;font:800 clamp(24px,6vw,40px)/1.05 Archivo,Arial,sans-serif;text-transform:uppercase}
+header p{margin:4px 0 0;font-size:14px;opacity:.95}
+main{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+h2{font:800 20px/1.1 Archivo,Arial,sans-serif;text-transform:uppercase;color:var(--red);border-top:4px solid var(--red);padding-top:10px;margin:28px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.card{border:0;background:var(--soft);padding:0 0 12px;text-align:left;cursor:pointer;font:inherit;color:inherit;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+.card b{display:block;padding:8px 10px 0;font-size:15px;line-height:1.25}
+.card span{padding:2px 10px 0;color:var(--red);font-weight:700;font-size:15px}
+.card:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;z-index:5}
+.bar div{flex:1;font-weight:600}
+.btn{min-height:48px;padding:0 20px;background:var(--red);color:#fff;border:0;font:800 16px Archivo,Arial,sans-serif;cursor:pointer;text-transform:uppercase}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.sec{background:#fff;color:var(--red);border:2px solid var(--red)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.sheet>div{background:var(--bg);width:100%;max-width:620px;max-height:94vh;overflow:auto;padding:0 0 18px}
+.sheet .pic{background:var(--soft);position:relative}
+.sheet .pic img{width:100%;max-height:44vh;object-fit:contain;display:block}
+.x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:#fff;font-size:24px;cursor:pointer}
+.in{padding:14px 18px 0}
+.in h3{margin:0;font:800 22px/1.15 Archivo,Arial,sans-serif}
+.in .nr{font-size:13px;color:var(--mut)}
+.lab{font-size:13px;font-weight:700;color:var(--mut);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.02em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.c{min-width:48px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Archivo,Arial,sans-serif;cursor:pointer}
+.c.on{background:var(--red);border-color:var(--red);color:#fff}
+.qty{display:flex;align-items:center;gap:0}
+.qty button{width:48px;height:48px;border:1.5px solid var(--line);background:var(--bg);font:800 22px Archivo,Arial,sans-serif;cursor:pointer;color:var(--ink)}
+.qty output{width:54px;text-align:center;font-weight:800;font-size:18px}
+.hint{font-size:14px;color:var(--mut);margin:10px 0 0}
+.add{width:100%;margin-top:18px}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.row img{width:64px;height:64px;object-fit:contain;background:var(--soft)}
+.row small{display:block;color:var(--mut)}
+.rm{border:0;background:none;color:var(--red);text-decoration:underline;font:600 14px Archivo,Arial,sans-serif;cursor:pointer;padding:6px 0}
+.sum{display:flex;justify-content:space-between;font-weight:800;font-size:20px;padding:14px 0}
+form label{display:block;font-weight:600;margin:12px 0 4px}
+input,textarea{font:16px Archivo,Arial,sans-serif;padding:12px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);width:100%}
+.pay{display:grid;gap:8px}
+.pay label{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);padding:12px;margin:0;font-weight:600;cursor:pointer}
+.pay input{width:22px;height:22px;accent-color:var(--red)}
+.err{color:var(--red);font-weight:700;min-height:1.5em;margin:10px 0}
+.done{text-align:center;padding:30px 0}
+.done .big{font:800 clamp(44px,14vw,72px)/1 Archivo,Arial,sans-serif;color:var(--red);margin:8px 0}
+.box{background:var(--soft);padding:14px 16px;text-align:left;margin:16px 0}
+.box p{margin:4px 0}
+.copy{margin-left:6px;border:0;background:none;color:var(--red);font:600 14px Archivo,Arial,sans-serif;text-decoration:underline;cursor:pointer}
+.closed{background:var(--ink);color:#fff;padding:14px 16px;font-weight:700;margin-top:16px}
+footer{text-align:center;font-size:13px;color:var(--mut);padding:30px 16px}
+footer a{color:var(--mut)}
+/* Admin */
+.ad table{width:100%;border-collapse:collapse;font-size:14px}
+.ad th,.ad td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.ad th{font-size:12px;text-transform:uppercase;color:var(--mut)}
+.scroll{overflow-x:auto}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.kpi{display:flex;flex-wrap:wrap;gap:24px;margin:10px 0}
+.kpi b{display:block;font-size:28px;color:var(--red);line-height:1.1}
+.ord{border:1.5px solid var(--line);padding:12px;margin:10px 0}
+.ord.paid{border-color:#2a7a3b}
+.ord h4{margin:0;font-size:17px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ord ul{margin:6px 0;padding-left:18px}
+.tg{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tg label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);padding:8px 12px;font-weight:600;cursor:pointer;margin:0}
+.tg input{width:20px;height:20px;accent-color:var(--red)}
+.tab{display:flex;gap:6px;margin-top:16px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.sheet>div{animation:up .18s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.5}}}
+</style></head><body>
+<header><img src="img/wappen.png" alt="Wappen SpVgg Schiltach"><div><h1>Fan-Kollektion</h1><p>SpVgg Schiltach 1926 e. V. · Artikel antippen, Farbe und Größe wählen, bestellen.</p></div></header>
+
+<main>
+<section id="shop">
+  <div id="closedNote" class="closed" hidden>Bestellungen sind gerade geschlossen.</div>
+  <div id="list"></div>
+</section>
+
+<section id="cart" hidden>
+  <h2>Deine Bestellung</h2>
+  <div id="cartRows"></div>
+  <div class="sum"><span>Summe</span><span id="cartSum"></span></div>
+  <button class="btn sec" id="more" type="button">Weitere Artikel</button>
+  <form id="f" novalidate>
+    <h2>Deine Daten</h2>
+    <label for="name">Vor- und Nachname</label><input id="name" autocomplete="name" required maxlength="100">
+    <label for="phone">Handynummer</label><input id="phone" type="tel" autocomplete="tel" required maxlength="40">
+    <label for="email">E-Mail</label><input id="email" type="email" autocomplete="email" required maxlength="150">
+    <label for="note">Bemerkung (optional)</label><textarea id="note" rows="2" maxlength="500"></textarea>
+    <h2>Bezahlung</h2>
+    <div class="pay">
+      <label><input type="radio" name="pay" id="payBar" value="bar" checked> Bar bei Abholung</label>
+      <label><input type="radio" name="pay" id="payUe" value="ueberweisung"> Per Überweisung</label>
+    </div>
+    <p class="hint">Abholung im Sportheim. Wir melden uns, sobald die Ware da ist.</p>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn add" id="send" type="submit">Verbindlich bestellen</button>
+  </form>
+</section>
+
+<section id="done" hidden class="done">
+  <p>Danke für deine Bestellung!</p>
+  <p>Deine Bestellnummer</p>
+  <div class="big" id="dNr"></div>
+  <p>Summe: <b id="dSum"></b></p>
+  <div class="box" id="dBank" hidden>
+    <p><b>Bitte überweise an:</b></p>
+    <p>Spielvereinigung 1926 Schiltach</p>
+    <p>IBAN: <b>DE33 6645 2776 0001 0632 63</b><button class="copy" type="button" data-copy="DE33664527760001063263">Kopieren</button></p>
+    <p>Verwendungszweck: <b id="dRef"></b></p>
+    <p>Betrag: <b id="dSum2"></b></p>
+  </div>
+  <div class="box" id="dBar" hidden><p>Bezahlung bar bei Abholung.</p></div>
+  <p class="hint">Abholung im Sportheim. Wir melden uns, sobald die Ware da ist. Mach am besten ein Foto von dieser Seite.</p>
+  <button class="btn" id="again" type="button">Neue Bestellung</button>
+</section>
+
+<section id="admin" class="ad" hidden>
+  <h2>Admin</h2>
+  <form id="login" novalidate>
+    <label for="pw">Admin-Passwort</label><input id="pw" type="password" autocomplete="current-password">
+    <div class="err" id="lerr" role="alert"></div>
+    <button class="btn" type="submit">Anmelden</button>
+  </form>
+  <div id="adm" hidden>
+    <div class="kpi"><div><b id="kO">0</b>Bestellungen</div><div><b id="kS">0 €</b>Summe</div><div><b id="kP">0 €</b>bezahlt</div><div><b id="kI">0</b>Artikel</div></div>
+    <div class="tools">
+      <button class="btn" id="exp" type="button">Excel-Export</button>
+      <button class="btn sec" id="exp2" type="button">Export Lieferant</button>
+      <button class="btn sec" id="openBtn" type="button"></button>
+      <button class="btn sec" id="reload" type="button">Aktualisieren</button>
+    </div>
+    <div class="tab"><button class="c on" id="tO" type="button">Bestellungen</button><button class="c" id="tS" type="button">Summen für Lieferant</button></div>
+    <div id="orders"></div>
+    <div id="sums" class="scroll" hidden></div>
+  </div>
+</section>
+</main>
+
+<footer><a href="#admin" id="adLink">Admin</a></footer>
+
+<div class="bar" id="bar" hidden><div id="barTxt"></div><button class="btn" id="toCart" type="button">Weiter</button></div>
+<div class="sheet" id="sheet" hidden></div>
+
+<script>
+{
+const SB = "https://vccisrnruwfxeytxercw.supabase.co";
+const KEY = "sb_publishable_pjLyz0WJIRU81uBXxZV9Qg_YaCAqD8x";
+const ADULT = ["XS","S","M","L","XL","XXL","3XL","4XL","5XL"];
+const P = [
+ {nr:"19260001",cat:"Bekleidung",name:"Strickfleece-Jacke",price:6500,v:[["Rot meliert","af3fc4d4"],["Anthrazit meliert","46c1a466"]],sizes:ADULT.slice(1,8)},
+ {nr:"19260002",cat:"Bekleidung",name:"Fleecejacke",price:5900,v:[["Grau","1e0cb5f8"]],sizes:ADULT.slice(1)},
+ {nr:"19260003",cat:"Bekleidung",name:"Trainingsjacke",price:5900,v:[["Schwarz","419a2129"]],sizes:ADULT.slice(0,8)},
+ {nr:"19260004",cat:"Bekleidung",name:"Hoodie",price:4900,kid:3500,v:[["„1926“ Ton in Ton","4e694c4e"],["Wappen Ton in Ton","a0b5ba9c"],["Wappen Weiß","4f1dbcaf"],["„1926“ Weiß","d1ab4578"]],kids:["116","128","140","152","164"],sizes:ADULT},
+ {nr:"19260005",cat:"Bekleidung",name:"T-Shirt „1926“",price:2600,kid:1600,v:[["Weiß","d96a0941"],["Schwarz","74d4d608"]],kids:["92","104","116","128","140","152","164"],sizes:ADULT},
+ {nr:"19260006",cat:"Caps & Mützen",name:"Cap „1926“",price:2500,v:[["Schwarz","5b5778a3"],["Anthrazit","79983d81"]],one:"Einheitsgröße"},
+ {nr:"19260007",cat:"Caps & Mützen",name:"Kinder-Cap „1926“",price:1500,v:[["Rot","ba2cd359"]],one:"Kindergröße"},
+ {nr:"19260008",cat:"Caps & Mützen",name:"Washed Dad Cap",price:2000,v:[["Hellblau","80d9199e"],["Khaki","4819a6b2"],["Salbei","343ac212"],["Anthrazit","d3451c46"]],one:"Einheitsgröße"},
+ {nr:"19260009",cat:"Caps & Mützen",name:"Snapback",price:2500,v:[["Schwarz","b0e0236b"]],one:"Einheitsgröße"},
+ {nr:"19260010",cat:"Caps & Mützen",name:"Beanie",price:1500,v:[["Rot","08a7d344"],["Anthrazit","570a4aac"]],one:"Einheitsgröße"},
+ {nr:"19260011",cat:"Accessoires",name:"Socken",price:900,v:[["Wappen Schwarz","c44f9011"],["Wappen Rot","61788100"],["Ringel + Wappen Schwarz","d486b7b8"],["Ringel + Wappen Rot","5f0bd4eb"]],sizes:["27–31","32–36","37–41","42–46"]},
+ {nr:"19260012",cat:"Accessoires",name:"Badelatschen",price:2000,v:[["Schwarz","e3b1b342"],["Rot","0b6ca53c"]],sizes:Array.from({length:22},(_,i)=>String(28+i)),hint:"Keine Lagerware, nur auf Bestellung (Lieferzeit)."},
+ {nr:"19260013",cat:"Accessoires",name:"Tasse",price:1000,v:[["„1926“ / Henkel Schwarz","a0872999"],["„1926“ / Henkel Rot","47753d00"],["Stadtansicht / Henkel Schwarz","bbba9ccd"],["Stadtansicht / Henkel Rot","f4bacc57"]]},
+ {nr:"19260014",cat:"Accessoires",name:"Regenschirm",price:3900,v:[["Schwarz","670b1a69"]]}
+];
+const byNr = Object.fromEntries(P.map(p=>[p.nr,p]));
+const $ = id=>document.getElementById(id);
+const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eur = c=>(c/100).toLocaleString("de-DE",{style:"currency",currency:"EUR"});
+const onr = n=>"M-"+String(n).padStart(3,"0");
+const priceOf = (p,size)=>p.kid && /^\d+$/.test(size||"") ? p.kid : p.price;
+const img = id=>`img/${id}.jpg`;
+
+async function rpc(fn,body){
+  const r = await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(body||{})});
+  const t = await r.text(); let d=null; try{d=JSON.parse(t)}catch{}
+  if(!r.ok) throw new Error((d&&d.message)||t||r.status);
+  return d;
+}
+
+/* ---------- Shop ---------- */
+let cart = [];
+try{ cart = JSON.parse(localStorage.getItem("svs_cart")||"[]").filter(i=>byNr[i.nr]); }catch{}
+const save = ()=>{ try{localStorage.setItem("svs_cart",JSON.stringify(cart))}catch{} };
+
+function renderList(){
+  const cats = [...new Set(P.map(p=>p.cat))];
+  $("list").innerHTML = cats.map(c=>`<h2>${esc(c)}</h2><div class="grid">${P.filter(p=>p.cat===c).map(p=>`
+    <button class="card" type="button" data-nr="${p.nr}"><img src="${img(p.v[0][1])}" alt="" loading="lazy"><b>${esc(p.name)}</b><span>${p.kid?"ab "+eur(p.kid):eur(p.price)}</span></button>`).join("")}</div>`).join("");
+}
+function renderBar(){
+  const n = cart.reduce((a,i)=>a+i.qty,0);
+  const s = cart.reduce((a,i)=>a+i.qty*priceOf(byNr[i.nr],i.size),0);
+  $("bar").hidden = !n || !$("shop").offsetParent;
+  $("barTxt").textContent = `Warenkorb: ${n} ${n===1?"Artikel":"Artikel"} · ${eur(s)}`;
+}
+
+let sel = null;
+function openSheet(nr){
+  const p = byNr[nr];
+  sel = {nr, v:p.v.length===1?0:-1, size:p.one||(!p.sizes&&!p.kids?"":null), qty:1};
+  drawSheet(); $("sheet").hidden = false; document.body.style.overflow="hidden";
+}
+function closeSheet(){ $("sheet").hidden = true; $("sheet").innerHTML=""; document.body.style.overflow=""; sel=null; }
+function drawSheet(){
+  const p = byNr[sel.nr];
+  const vi = sel.v<0?0:sel.v;
+  const chip = (val,txt,on,k)=>`<button type="button" class="c${on?" on":""}" data-k="${k}" data-val="${esc(val)}">${esc(txt)}</button>`;
+  let sizes = "";
+  if(p.one) sizes = `<div class="lab">Größe</div><p style="margin:0">${esc(p.one)}</p>`;
+  else if(p.sizes||p.kids){
+    sizes = `<div class="lab">Größe</div>`;
+    if(p.kids) sizes += `<p class="hint" style="margin:0 0 6px">Kinder (${eur(p.kid)})</p><div class="chips">${p.kids.map(s=>chip(s,s,sel.size===s,"s")).join("")}</div><p class="hint" style="margin:10px 0 6px">Erwachsene (${eur(p.price)})</p>`;
+    sizes += `<div class="chips">${p.sizes.map(s=>chip(s,s,sel.size===s,"s")).join("")}</div>`;
+  }
+  const ok = sel.v>=0 && sel.size!==null;
+  const pr = priceOf(p, sel.size);
+  $("sheet").innerHTML = `<div role="dialog" aria-modal="true" aria-label="${esc(p.name)}">
+    <div class="pic"><img src="${img(p.v[vi][1])}" alt=""><button class="x" type="button" data-k="close" aria-label="Schließen">×</button></div>
+    <div class="in"><div class="nr">Art.-Nr. ${p.nr}</div><h3>${esc(p.name)}</h3>
+      <div style="color:var(--red);font-weight:800;font-size:18px">${p.kid&&sel.size===null?`${eur(p.kid)} / ${eur(p.price)}`:eur(pr)}</div>
+      ${p.v.length>1?`<div class="lab">${p.nr==="19260004"||p.nr==="19260013"||p.nr==="19260011"?"Variante":"Farbe"}</div><div class="chips">${p.v.map((v,i)=>chip(i,v[0],sel.v===i,"v")).join("")}</div>`:`<div class="lab">Farbe</div><p style="margin:0">${esc(p.v[0][0])}</p>`}
+      ${sizes}
+      <div class="lab">Anzahl</div><div class="qty"><button type="button" data-k="minus" aria-label="weniger">−</button><output>${sel.qty}</output><button type="button" data-k="plus" aria-label="mehr">+</button></div>
+      ${p.hint?`<p class="hint">${esc(p.hint)}</p>`:""}
+      <button class="btn add" type="button" data-k="add" ${ok?"":"disabled"}>${ok?`In den Warenkorb · ${eur(pr*sel.qty)}`:(sel.v<0?"Bitte Farbe wählen":"Bitte Größe wählen")}</button>
+    </div></div>`;
+}
+$("sheet").addEventListener("click",e=>{
+  if(e.target===$("sheet")) return closeSheet();
+  const b = e.target.closest("[data-k]"); if(!b) return;
+  const k = b.dataset.k;
+  if(k==="close") return closeSheet();
+  if(k==="v") sel.v = +b.dataset.val;
+  if(k==="s") sel.size = b.dataset.val;
+  if(k==="minus") sel.qty = Math.max(1,sel.qty-1);
+  if(k==="plus") sel.qty = Math.min(20,sel.qty+1);
+  if(k==="add"){
+    const p = byNr[sel.nr], variant = p.v[sel.v][0], size = sel.size||"";
+    const ex = cart.find(i=>i.nr===sel.nr&&i.variant===variant&&i.size===size);
+    if(ex) ex.qty = Math.min(20,ex.qty+sel.qty); else cart.push({nr:sel.nr,variant,size,qty:sel.qty,img:p.v[sel.v][1]});
+    save(); closeSheet(); renderBar(); return;
+  }
+  drawSheet();
+});
+addEventListener("keydown",e=>{ if(e.key==="Escape" && !$("sheet").hidden) closeSheet(); });
+$("list").addEventListener("click",e=>{ const c=e.target.closest(".card"); if(c) openSheet(c.dataset.nr); });
+
+function renderCart(){
+  if(!cart.length){ show("shop"); return; }
+  $("cartRows").innerHTML = cart.map((i,ix)=>{ const p=byNr[i.nr], pr=priceOf(p,i.size); return `<div class="row"><img src="${img(i.img)}" alt=""><div><b>${i.qty} × ${esc(p.name)}</b><small>${esc(i.variant)}${i.size?" · Größe "+esc(i.size):""} · je ${eur(pr)}</small><button class="rm" type="button" data-ix="${ix}">Entfernen</button></div><b>${eur(pr*i.qty)}</b></div>`;}).join("");
+  $("cartSum").textContent = eur(cart.reduce((a,i)=>a+i.qty*priceOf(byNr[i.nr],i.size),0));
+}
+$("cartRows").addEventListener("click",e=>{ const b=e.target.closest(".rm"); if(!b) return; cart.splice(+b.dataset.ix,1); save(); renderCart(); renderBar(); });
+$("toCart").addEventListener("click",()=>{ show("cart"); renderCart(); scrollTo(0,0); });
+$("more").addEventListener("click",()=>show("shop"));
+
+$("f").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const name=$("name").value.trim(), phone=$("phone").value.trim(), email=$("email").value.trim(), note=$("note").value.trim();
+  const pay = $("payUe").checked?"ueberweisung":"bar";
+  const err = m=>{ $("err").textContent=m; };
+  if(name.length<2) return err("Bitte deinen Namen eintragen.");
+  if(phone.replace(/\D/g,"").length<5) return err("Bitte deine Handynummer eintragen.");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return err("Bitte eine gültige E-Mail-Adresse eintragen.");
+  err(""); $("send").disabled=true; $("send").textContent="Wird gesendet …";
+  try{
+    const d = await rpc("place_order",{p_name:name,p_phone:phone,p_email:email,p_note:note,p_payment:pay,p_items:cart.map(({nr,variant,size,qty})=>({nr,variant,size,qty}))});
+    $("dNr").textContent = onr(d.nr); $("dRef").textContent = onr(d.nr)+" "+name;
+    $("dSum").textContent = $("dSum2").textContent = eur(d.total_cents);
+    $("dBank").hidden = pay!=="ueberweisung"; $("dBar").hidden = pay==="ueberweisung";
+    cart=[]; save(); $("f").reset(); show("done"); scrollTo(0,0);
+  }catch(x){
+    err(/closed/.test(x.message)?"Bestellungen sind gerade geschlossen.":"Das hat nicht geklappt. Bitte prüfe deine Verbindung und versuch es noch einmal.");
+  }finally{ $("send").disabled=false; $("send").textContent="Verbindlich bestellen"; }
+});
+$("again").addEventListener("click",()=>show("shop"));
+document.addEventListener("click",async e=>{ const b=e.target.closest("[data-copy]"); if(!b) return; try{await navigator.clipboard.writeText(b.dataset.copy); b.textContent="Kopiert";}catch{} });
+
+function show(id){
+  for(const s of ["shop","cart","done","admin"]) $(s).hidden = s!==id;
+  if(id!=="admin" && location.hash==="#admin") history.replaceState(null,"",location.pathname);
+  renderBar();
+}
+
+async function checkOpen(){
+  try{ const o = await rpc("shop_open"); $("closedNote").hidden = o!==false; }catch{}
+}
+
+/* ---------- Admin ---------- */
+let pw = ""; try{ pw = sessionStorage.getItem("svs_pw")||""; }catch{}
+let data = null, tab = "o";
+async function loadAdmin(){
+  try{
+    data = await rpc("admin_data",{pw});
+    $("login").hidden = true; $("adm").hidden = false; drawAdmin();
+  }catch(x){
+    $("login").hidden = false; $("adm").hidden = true;
+    if(pw) $("lerr").textContent = /auth/.test(x.message)?"Passwort falsch.":"Keine Verbindung.";
+  }
+}
+$("login").addEventListener("submit",e=>{ e.preventDefault(); pw=$("pw").value; try{sessionStorage.setItem("svs_pw",pw)}catch{} $("lerr").textContent=""; loadAdmin(); });
+function drawAdmin(){
+  const os = data.orders;
+  const sum=os.reduce((a,o)=>a+o.total_cents,0), paid=os.filter(o=>o.paid).reduce((a,o)=>a+o.total_cents,0);
+  $("kO").textContent=os.length; $("kS").textContent=eur(sum); $("kP").textContent=eur(paid);
+  $("kI").textContent=os.reduce((a,o)=>a+o.items.reduce((b,i)=>b+i.qty,0),0);
+  $("openBtn").textContent = data.open?"Bestellungen sperren":"Bestellungen öffnen";
+  $("orders").innerHTML = os.length? os.map(o=>`<div class="ord${o.paid?" paid":""}">
+    <h4><span>${onr(o.nr)} · ${esc(o.name)}</span><span>${eur(o.total_cents)}</span></h4>
+    <small>${new Date(o.created_at).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"})} · ${o.payment==="bar"?"Bar bei Abholung":"Überweisung"} · ${esc(o.phone)} · ${esc(o.email)}</small>
+    <ul>${o.items.map(i=>`<li>${i.qty} × ${esc(i.name)} · ${esc(i.variant)}${i.size?" · "+esc(i.size):""} (${eur(i.price_cents*i.qty)})</li>`).join("")}</ul>
+    ${o.note?`<small>Bemerkung: ${esc(o.note)}</small>`:""}
+    <div class="tg"><label><input type="checkbox" data-nr="${o.nr}" data-f="paid" ${o.paid?"checked":""}> bezahlt</label><label><input type="checkbox" data-nr="${o.nr}" data-f="picked" ${o.picked_up?"checked":""}> abgeholt</label><button class="rm" type="button" data-del="${o.nr}">Löschen</button></div>
+  </div>`).join("") : `<p class="hint">Noch keine Bestellungen.</p>`;
+  const agg = sums();
+  $("sums").innerHTML = `<table><thead><tr><th>Art.-Nr.</th><th>Artikel</th><th>Farbe / Variante</th><th>Größe</th><th>Anzahl</th></tr></thead><tbody>${agg.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td><b>${r[4]}</b></td></tr>`).join("")||`<tr><td colspan="5">Noch nichts bestellt.</td></tr>`}</tbody></table>`;
+  $("orders").hidden = tab!=="o"; $("sums").hidden = tab!=="s";
+  $("tO").classList.toggle("on",tab==="o"); $("tS").classList.toggle("on",tab==="s");
+}
+function sums(){
+  const m = new Map();
+  for(const o of data.orders) for(const i of o.items){ const k=[i.nr,i.name,i.variant,i.size].join("|"); m.set(k,(m.get(k)||0)+i.qty); }
+  return [...m].map(([k,n])=>[...k.split("|"),n]).sort((a,b)=>a[0].localeCompare(b[0])||a[2].localeCompare(b[2])||a[3].localeCompare(b[3],"de",{numeric:true}));
+}
+$("orders").addEventListener("change",async e=>{
+  const c=e.target; if(!c.dataset.nr) return;
+  const nr=+c.dataset.nr, o=data.orders.find(x=>x.nr===nr);
+  try{ await rpc("admin_update",{pw,p_nr:nr,p_paid:c.dataset.f==="paid"?c.checked:null,p_picked:c.dataset.f==="picked"?c.checked:null});
+    if(c.dataset.f==="paid") o.paid=c.checked; else o.picked_up=c.checked; drawAdmin();
+  }catch{ c.checked=!c.checked; }
+});
+let delArm = null;
+$("orders").addEventListener("click",async e=>{
+  const b=e.target.closest("[data-del]"); if(!b) return;
+  if(delArm!==b){ delArm=b; b.textContent="Wirklich löschen?"; return; }
+  try{ await rpc("admin_delete",{pw,p_nr:+b.dataset.del}); await loadAdmin(); }catch{}
+});
+$("openBtn").addEventListener("click",async()=>{ try{ await rpc("admin_set_open",{pw,p_open:!data.open}); await loadAdmin(); }catch{} });
+$("reload").addEventListener("click",loadAdmin);
+$("tO").addEventListener("click",()=>{tab="o";drawAdmin();});
+$("tS").addEventListener("click",()=>{tab="s";drawAdmin();});
+function csv(rows,file){
+  const q=v=>{ v=String(v??""); return /[;"\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v; };
+  const blob=new Blob(["\ufeff"+rows.map(r=>r.map(q).join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=file; document.body.appendChild(a); a.click(); a.remove();
+}
+const de = c=>(c/100).toFixed(2).replace(".",",");
+$("exp").addEventListener("click",()=>{
+  const rows=[["Bestellnr.","Datum","Name","Handy","E-Mail","Zahlung","bezahlt","abgeholt","Art.-Nr.","Artikel","Farbe/Variante","Größe","Anzahl","Einzelpreis","Positionssumme","Bestellsumme","Bemerkung"]];
+  for(const o of [...data.orders].reverse()) for(const i of o.items) rows.push([onr(o.nr),new Date(o.created_at).toLocaleString("de-DE"),o.name,o.phone,o.email,o.payment==="bar"?"bar":"Überweisung",o.paid?"ja":"nein",o.picked_up?"ja":"nein",i.nr,i.name,i.variant,i.size,i.qty,de(i.price_cents),de(i.price_cents*i.qty),de(o.total_cents),o.note||""]);
+  csv(rows,"Bestellungen_Merch_SpVgg_Schiltach.csv");
+});
+$("exp2").addEventListener("click",()=>csv([["Art.-Nr.","Artikel","Farbe/Variante","Größe","Anzahl"],...sums()],"Summen_Lieferant_Merch.csv"));
+
+/* ---------- Routing ---------- */
+function route(){
+  if(location.hash==="#admin"){ show("admin"); loadAdmin(); }
+  else if($("admin").offsetParent) show("shop");
+}
+addEventListener("hashchange",route);
+setInterval(()=>{ if(!$("adm").hidden && !$("admin").hidden && tab) loadAdmin(); },30000);
+renderList(); renderBar(); checkOpen(); route();
+}
+</script>
+</body></html>

@@ -190,9 +190,9 @@ const P = [
  {nr:"19260008",cat:"Caps & Mützen",name:"Washed Dad Cap",price:2000,v:[["Hellblau","80d9199e"],["Khaki","4819a6b2"],["Salbei","343ac212"],["Anthrazit","d3451c46"]],one:"Einheitsgröße"},
  {nr:"19260009",cat:"Caps & Mützen",name:"Snapback",price:2500,v:[["Schwarz","b0e0236b"]],one:"Einheitsgröße"},
  {nr:"19260010",cat:"Caps & Mützen",name:"Beanie",price:1500,v:[["Rot","08a7d344"],["Anthrazit","570a4aac"]],one:"Einheitsgröße"},
- {nr:"19260011",cat:"Accessoires",name:"Socken",price:900,v:[["Wappen Schwarz","c44f9011"],["Wappen Rot","61788100"],["Ringel + Wappen Schwarz","d486b7b8"],["Ringel + Wappen Rot","5f0bd4eb"]],sizes:["27–31","32–36","37–41","42–46"]},
- {nr:"19260012",cat:"Accessoires",name:"Badelatschen",price:2000,v:[["Schwarz","e3b1b342"],["Rot","0b6ca53c"]],sizes:Array.from({length:22},(_,i)=>String(28+i)),hint:"Keine Lagerware, nur auf Bestellung (Lieferzeit)."},
- {nr:"19260013",cat:"Accessoires",name:"Tasse",price:1000,v:[["„1926“ / Henkel Schwarz","a0872999"],["„1926“ / Henkel Rot","47753d00"],["Stadtansicht / Henkel Schwarz","bbba9ccd"],["Stadtansicht / Henkel Rot","f4bacc57"]]},
+ {nr:"19260011",cat:"Accessoires",name:"Socken",price:900,cover:1,v:[["Wappen Schwarz","c44f9011"],["Wappen Rot","61788100"],["Ringel + Wappen Schwarz","d486b7b8"],["Ringel + Wappen Rot","5f0bd4eb"]],sizes:["27–31","32–36","37–41","42–46"]},
+ {nr:"19260012",cat:"Accessoires",name:"Badelatschen",price:2000,cover:1,v:[["Schwarz","e3b1b342"],["Rot","0b6ca53c"]],sizes:Array.from({length:22},(_,i)=>String(28+i)),hint:"Keine Lagerware, nur auf Bestellung (Lieferzeit)."},
+ {nr:"19260013",cat:"Accessoires",name:"Tasse",price:1000,cover:1,v:[["„1926“ / Henkel Schwarz","a0872999"],["„1926“ / Henkel Rot","47753d00"],["Stadtansicht / Henkel Schwarz","bbba9ccd"],["Stadtansicht / Henkel Rot","f4bacc57"]]},
  {nr:"19260014",cat:"Accessoires",name:"Regenschirm",price:3900,v:[["Schwarz","670b1a69"]]}
 ];
 const byNr = Object.fromEntries(P.map(p=>[p.nr,p]));
@@ -220,7 +220,7 @@ const save = ()=>{ try{localStorage.setItem("svs_cart",JSON.stringify(cart))}cat
 function renderList(){
   const cats = [...new Set(P.map(p=>p.cat))];
   $("list").innerHTML = cats.map(c=>`<h2>${esc(c)}</h2><div class="grid">${P.filter(p=>p.cat===c).map(p=>`
-    <button class="card" type="button" data-nr="${p.nr}"><img src="${img(p.v[0][1])}" alt="" loading="lazy"><b>${esc(p.name)}</b><span>${p.kid?"ab "+eur(p.kid):eur(p.price)}</span></button>`).join("")}</div>`).join("");
+    <button class="card" type="button" data-nr="${p.nr}"><img src="${img(p.v[p.cover||0][1])}" alt="" loading="lazy"><b>${esc(p.name)}</b><span>${p.kid?"ab "+eur(p.kid):eur(p.price)}</span></button>`).join("")}</div>`).join("");
 }
 function renderBar(){
   const n = cart.reduce((a,i)=>a+i.qty,0);
@@ -241,7 +241,7 @@ function closeSheet(){ if(history.state&&history.state.sheet){ history.back(); }
 addEventListener("popstate",()=>{ if(!$("sheet").hidden) hideSheet(); else if(!$("cart").hidden) show("shop",true); });
 function drawSheet(){
   const p = byNr[sel.nr];
-  const vi = sel.v<0?0:sel.v;
+  const vi = sel.v<0?(p.cover||0):sel.v;
   const chip = (val,txt,on,k)=>`<button type="button" class="c${on?" on":""}" data-k="${k}" data-val="${esc(val)}">${esc(txt)}</button>`;
   let sizes = "";
   if(p.one) sizes = `<div class="lab">Größe</div><p style="margin:0">${esc(p.one)}</p>`;

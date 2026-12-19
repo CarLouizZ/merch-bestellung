@@ -77,6 +77,14 @@ footer a{color:var(--mut)}
 .kpi{display:flex;flex-wrap:wrap;gap:24px;margin:10px 0}
 .kpi b{display:block;font-size:28px;color:var(--red);line-height:1.1}
 .ord{border:1.5px solid var(--line);padding:12px;margin:10px 0}
+.ord.fin{border-color:#2a7a3b;background:light-dark(#f1f8f2,#132016)}
+.ord.fin h4 span:first-child::after{content:" ✓ erledigt";color:#2a7a3b;font-size:14px}
+.its{list-style:none;padding:0!important;margin:8px 0!important}
+.its li{border-top:1px solid var(--line);padding:8px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.its .tg{margin:0}
+.its .tg label{padding:6px 10px;font-size:14px}
+.its li.ok>span{color:var(--mut);text-decoration:line-through}
+.flt{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
 .ord.paid{border-color:#2a7a3b}
 .ord h4{margin:0;font-size:17px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .ord ul{margin:6px 0;padding-left:18px}
@@ -142,7 +150,7 @@ footer a{color:var(--mut)}
     <button class="btn" type="submit">Anmelden</button>
   </form>
   <div id="adm" hidden>
-    <div class="kpi"><div><b id="kO">0</b>Bestellungen</div><div><b id="kS">0 €</b>Summe</div><div><b id="kP">0 €</b>bezahlt</div><div><b id="kI">0</b>Artikel</div></div>
+    <div class="kpi"><div><b id="kO">0</b>Bestellungen</div><div><b id="kS">0 €</b>Summe</div><div><b id="kP">0 €</b>bezahlt</div><div><b id="kE">0</b>erledigt</div><div><b id="kI">0</b>Artikel</div></div>
     <div class="tools">
       <button class="btn" id="exp" type="button">Excel-Export</button>
       <button class="btn sec" id="exp2" type="button">Export Lieferant</button>
@@ -150,6 +158,7 @@ footer a{color:var(--mut)}
       <button class="btn sec" id="reload" type="button">Aktualisieren</button>
     </div>
     <div class="tab"><button class="c on" id="tO" type="button">Bestellungen</button><button class="c" id="tS" type="button">Summen für Lieferant</button></div>
+    <div class="flt" id="flt"><button class="c on" type="button" data-f="open">Offen</button><button class="c" type="button" data-f="done">Erledigt</button><button class="c" type="button" data-f="all">Alle</button></div>
     <div id="orders"></div>
     <div id="sums" class="scroll" hidden></div>
   </div>
@@ -312,7 +321,9 @@ async function checkOpen(){
 
 /* ---------- Admin ---------- */
 let pw = ""; try{ pw = sessionStorage.getItem("svs_pw")||""; }catch{}
-let data = null, tab = "o";
+let data = null, tab = "o", flt = "open";
+const iPaid = (o,i)=>!!(i.paid ?? o.paid), iGiven = (o,i)=>!!(i.given ?? o.picked_up);
+const fin = o=>o.items.every(i=>iPaid(o,i)&&iGiven(o,i));
 async function loadAdmin(){
   try{
     data = await rpc("admin_data",{pw});
@@ -325,17 +336,22 @@ async function loadAdmin(){
 $("login").addEventListener("submit",e=>{ e.preventDefault(); pw=$("pw").value; try{sessionStorage.setItem("svs_pw",pw)}catch{} $("lerr").textContent=""; loadAdmin(); });
 function drawAdmin(){
   const os = data.orders;
-  const sum=os.reduce((a,o)=>a+o.total_cents,0), paid=os.filter(o=>o.paid).reduce((a,o)=>a+o.total_cents,0);
+  const sum=os.reduce((a,o)=>a+o.total_cents,0), paid=os.reduce((a,o)=>a+o.items.filter(i=>iPaid(o,i)).reduce((b,i)=>b+i.price_cents*i.qty,0),0);
+  $("kE").textContent = os.filter(fin).length+" / "+os.length;
+  const shown = os.filter(o=>flt==="all"||(flt==="done")===fin(o));
+  for(const b of $("flt").children) b.classList.toggle("on",b.dataset.f===flt);
+  $("flt").hidden = tab!=="o";
   $("kO").textContent=os.length; $("kS").textContent=eur(sum); $("kP").textContent=eur(paid);
   $("kI").textContent=os.reduce((a,o)=>a+o.items.reduce((b,i)=>b+i.qty,0),0);
   $("openBtn").textContent = data.open?"Bestellungen sperren":"Bestellungen öffnen";
-  $("orders").innerHTML = os.length? os.map(o=>`<div class="ord${o.paid?" paid":""}">
+  $("orders").innerHTML = shown.length? shown.map(o=>`<div class="ord${fin(o)?" fin":""}">
     <h4><span>${onr(o.nr)} · ${esc(o.name)}</span><span>${eur(o.total_cents)}</span></h4>
     <small>${new Date(o.created_at).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"})} · ${o.payment==="bar"?"Bar bei Abholung":"Überweisung"} · ${esc(o.phone)} · ${esc(o.email)}</small>
-    <ul>${o.items.map(i=>`<li>${i.qty} × ${esc(i.name)} · ${esc(i.variant)}${i.size?" · "+esc(i.size):""} (${eur(i.price_cents*i.qty)})</li>`).join("")}</ul>
-    ${o.note?`<small>Bemerkung: ${esc(o.note)}</small>`:""}
-    <div class="tg"><label><input type="checkbox" data-nr="${o.nr}" data-f="paid" ${o.paid?"checked":""}> bezahlt</label><label><input type="checkbox" data-nr="${o.nr}" data-f="picked" ${o.picked_up?"checked":""}> abgeholt</label><button class="rm" type="button" data-del="${o.nr}">Löschen</button></div>
-  </div>`).join("") : `<p class="hint">Noch keine Bestellungen.</p>`;
+    ${o.note?`<br><small>Bemerkung: ${esc(o.note)}</small>`:""}
+    <ul class="its">${o.items.map((i,ix)=>`<li class="${iPaid(o,i)&&iGiven(o,i)?"ok":""}"><span>${i.qty} × ${esc(i.name)} · ${esc(i.variant)}${i.size?" · "+esc(i.size):""} (${eur(i.price_cents*i.qty)})</span>
+      <div class="tg"><label><input type="checkbox" data-nr="${o.nr}" data-ix="${ix}" data-f="paid" ${iPaid(o,i)?"checked":""}> bezahlt</label><label><input type="checkbox" data-nr="${o.nr}" data-ix="${ix}" data-f="given" ${iGiven(o,i)?"checked":""}> ausgegeben</label></div></li>`).join("")}</ul>
+    <div class="tg"><label><input type="checkbox" data-nr="${o.nr}" data-f="paid" ${o.items.every(i=>iPaid(o,i))?"checked":""}> alles bezahlt</label><label><input type="checkbox" data-nr="${o.nr}" data-f="picked" ${o.items.every(i=>iGiven(o,i))?"checked":""}> alles ausgegeben</label><button class="rm" type="button" data-del="${o.nr}">Löschen</button></div>
+  </div>`).join("") : `<p class="hint">${os.length?(flt==="open"?"Keine offenen Bestellungen.":"Noch nichts erledigt."):"Noch keine Bestellungen."}</p>`;
   const agg = sums();
   $("sums").innerHTML = `<table><thead><tr><th>Art.-Nr.</th><th>Artikel</th><th>Farbe / Variante</th><th>Größe</th><th>Anzahl</th></tr></thead><tbody>${agg.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td><b>${r[4]}</b></td></tr>`).join("")||`<tr><td colspan="5">Noch nichts bestellt.</td></tr>`}</tbody></table>`;
   $("orders").hidden = tab!=="o"; $("sums").hidden = tab!=="s";
@@ -348,11 +364,24 @@ function sums(){
 }
 $("orders").addEventListener("change",async e=>{
   const c=e.target; if(!c.dataset.nr) return;
-  const nr=+c.dataset.nr, o=data.orders.find(x=>x.nr===nr);
-  try{ await rpc("admin_update",{pw,p_nr:nr,p_paid:c.dataset.f==="paid"?c.checked:null,p_picked:c.dataset.f==="picked"?c.checked:null});
-    if(c.dataset.f==="paid") o.paid=c.checked; else o.picked_up=c.checked; drawAdmin();
-  }catch{ c.checked=!c.checked; }
+  const nr=+c.dataset.nr, o=data.orders.find(x=>x.nr===nr), f=c.dataset.f, v=c.checked;
+  c.disabled=true;
+  try{
+    if(c.dataset.ix!==undefined){
+      const ix=+c.dataset.ix;
+      await rpc("admin_item",{pw,p_nr:nr,p_idx:ix,p_field:f,p_val:v});
+      for(const [k,i] of o.items.entries()){ i.paid=iPaid(o,i); i.given=iGiven(o,i); }
+      o.items[ix][f]=v;
+      o.paid=o.items.every(i=>i.paid); o.picked_up=o.items.every(i=>i.given);
+    }else{
+      await rpc("admin_update",{pw,p_nr:nr,p_paid:f==="paid"?v:null,p_picked:f==="picked"?v:null});
+      for(const i of o.items){ if(f==="paid") i.paid=v; else i.given=v; }
+      if(f==="paid") o.paid=v; else o.picked_up=v;
+    }
+    drawAdmin();
+  }catch{ c.checked=!v; c.disabled=false; }
 });
+$("flt").addEventListener("click",e=>{ const b=e.target.closest("[data-f]"); if(!b) return; flt=b.dataset.f; drawAdmin(); });
 let delArm = null;
 $("orders").addEventListener("click",async e=>{
   const b=e.target.closest("[data-del]"); if(!b) return;
@@ -370,8 +399,8 @@ function csv(rows,file){
 }
 const de = c=>(c/100).toFixed(2).replace(".",",");
 $("exp").addEventListener("click",()=>{
-  const rows=[["Bestellnr.","Datum","Name","Handy","E-Mail","Zahlung","bezahlt","abgeholt","Art.-Nr.","Artikel","Farbe/Variante","Größe","Anzahl","Einzelpreis","Positionssumme","Bestellsumme","Bemerkung"]];
-  for(const o of [...data.orders].reverse()) for(const i of o.items) rows.push([onr(o.nr),new Date(o.created_at).toLocaleString("de-DE"),o.name,o.phone,o.email,o.payment==="bar"?"bar":"Überweisung",o.paid?"ja":"nein",o.picked_up?"ja":"nein",i.nr,i.name,i.variant,i.size,i.qty,de(i.price_cents),de(i.price_cents*i.qty),de(o.total_cents),o.note||""]);
+  const rows=[["Bestellnr.","Datum","Name","Handy","E-Mail","Zahlung","Bestellung bezahlt","Bestellung ausgegeben","Art.-Nr.","Artikel","Farbe/Variante","Größe","Anzahl","Einzelpreis","Positionssumme","Bestellsumme","Bemerkung","Artikel bezahlt","Artikel ausgegeben"]];
+  for(const o of [...data.orders].reverse()) for(const i of o.items) rows.push([onr(o.nr),new Date(o.created_at).toLocaleString("de-DE"),o.name,o.phone,o.email,o.payment==="bar"?"bar":"Überweisung",o.items.every(x=>iPaid(o,x))?"ja":"nein",o.items.every(x=>iGiven(o,x))?"ja":"nein",i.nr,i.name,i.variant,i.size,i.qty,de(i.price_cents),de(i.price_cents*i.qty),de(o.total_cents),o.note||"",iPaid(o,i)?"ja":"nein",iGiven(o,i)?"ja":"nein"]);
   csv(rows,"Bestellungen_Merch_SpVgg_Schiltach.csv");
 });
 $("exp2").addEventListener("click",()=>csv([["Art.-Nr.","Artikel","Farbe/Variante","Größe","Anzahl"],...sums()],"Summen_Lieferant_Merch.csv"));

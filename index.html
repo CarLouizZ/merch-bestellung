@@ -28,11 +28,16 @@ h2{font:800 20px/1.1 Archivo,Arial,sans-serif;text-transform:uppercase;color:var
 .btn:disabled{opacity:.45;cursor:default}
 .btn.sec{background:#fff;color:var(--red);border:2px solid var(--red)}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:10}
-.sheet>div{background:var(--bg);width:100%;max-width:620px;max-height:94vh;overflow:auto;padding:0 0 18px}
-.sheet .pic{background:var(--soft);position:relative}
-.sheet .pic img{width:100%;max-height:44vh;object-fit:contain;display:block}
-.x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:#fff;font-size:24px;cursor:pointer}
-.in{padding:14px 18px 0}
+.sheet>div{background:var(--bg);width:100%;max-width:620px;height:92vh;height:92dvh;display:flex;flex-direction:column}
+.sh{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 18px;border-bottom:1px solid var(--line);flex:none}
+.sh b{flex:1;font-size:17px;line-height:1.2}
+.sb{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.sf{flex:none;padding:10px 18px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.sf .add{margin:0}
+.sheet .pic{background:var(--soft)}
+.sheet .pic img{width:100%;height:32vh;object-fit:contain;display:block}
+.x{width:48px;height:48px;border:0;background:var(--ink);color:#fff;font-size:28px;line-height:1;cursor:pointer;flex:none}
+.in{padding:14px 18px 18px}
 .in h3{margin:0;font:800 22px/1.15 Archivo,Arial,sans-serif}
 .in .nr{font-size:13px;color:var(--mut)}
 .lab{font-size:13px;font-weight:700;color:var(--mut);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.02em}
@@ -229,16 +234,20 @@ function drawSheet(){
   }
   const ok = sel.v>=0 && sel.size!==null;
   const pr = priceOf(p, sel.size);
+  const keep = $("sheet").querySelector(".sb")?.scrollTop||0;
   $("sheet").innerHTML = `<div role="dialog" aria-modal="true" aria-label="${esc(p.name)}">
-    <div class="pic"><img src="${img(p.v[vi][1])}" alt=""><button class="x" type="button" data-k="close" aria-label="Schließen">×</button></div>
+    <div class="sh"><b>${esc(p.name)}</b><button class="x" type="button" data-k="close" aria-label="Schließen">×</button></div>
+    <div class="sb"><div class="pic"><img src="${img(p.v[vi][1])}" alt=""></div>
     <div class="in"><div class="nr">Art.-Nr. ${p.nr}</div><h3>${esc(p.name)}</h3>
       <div style="color:var(--red);font-weight:800;font-size:18px">${p.kid&&sel.size===null?`${eur(p.kid)} / ${eur(p.price)}`:eur(pr)}</div>
       ${p.v.length>1?`<div class="lab">${p.nr==="19260004"||p.nr==="19260013"||p.nr==="19260011"?"Variante":"Farbe"}</div><div class="chips">${p.v.map((v,i)=>chip(i,v[0],sel.v===i,"v")).join("")}</div>`:`<div class="lab">Farbe</div><p style="margin:0">${esc(p.v[0][0])}</p>`}
       ${sizes}
       <div class="lab">Anzahl</div><div class="qty"><button type="button" data-k="minus" aria-label="weniger">−</button><output>${sel.qty}</output><button type="button" data-k="plus" aria-label="mehr">+</button></div>
       ${p.hint?`<p class="hint">${esc(p.hint)}</p>`:""}
-      <button class="btn add" type="button" data-k="add" ${ok?"":"disabled"}>${ok?`In den Warenkorb · ${eur(pr*sel.qty)}`:(sel.v<0?"Bitte Farbe wählen":"Bitte Größe wählen")}</button>
-    </div></div>`;
+      <p class="hint"><button class="rm" type="button" data-k="close">Abbrechen und zurück zur Übersicht</button></p>
+    </div></div>
+    <div class="sf"><button class="btn add" type="button" data-k="add" ${ok?"":"disabled"}>${ok?`In den Warenkorb · ${eur(pr*sel.qty)}`:(sel.v<0?"Bitte Farbe wählen":"Bitte Größe wählen")}</button></div></div>`;
+  $("sheet").querySelector(".sb").scrollTop = keep;
 }
 $("sheet").addEventListener("click",e=>{
   if(e.target===$("sheet")) return closeSheet();
